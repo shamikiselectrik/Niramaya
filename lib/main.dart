@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'services/notification_service.dart';
 import 'services/voice_service.dart';
+import 'modules/darktheme.dart';
+import 'modules/emergency_support_module.dart';
+
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
