@@ -1,8 +1,16 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
-import 'services/notification_service.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:http/http.dart' as http;
+import 'package:url_launcher/url_launcher.dart';
+import 'package:sehat_buddy/services/notification_service.dart';
+import 'package:sehat_buddy/services/voice_service.dart';
+
+/*import 'modules/services/notification_service.dart';
 import 'services/voice_service.dart';
-import 'modules/darktheme.dart';
-import 'modules/emergency_support_module.dart';
+import 'modules/modules/darktheme.dart';
+import 'modules/modules/emergency_support_module.dart';*/
 
 
 Future<void> main() async {
@@ -101,6 +109,11 @@ class AppText {
       'history': 'Medicine History',
       'appointment': 'Doctor Visit',
       'healthTips': 'Health Tips',
+      'location': 'My Location',
+      'getLocation': 'Get My Location',
+      'locationLoading': 'Getting your location...',
+      'locationUnavailable': 'Unable to get your location.',
+      'openMaps': 'Open in Google Maps',
 
       'emergency': 'Emergency',
       'ambulance': 'Call Ambulance (108)',
@@ -147,6 +160,15 @@ class AppText {
       'reply': 'Reply',
       'sendReply': 'Send Reply',
       'back': 'Back',
+
+      'bookAppointment': 'Book Appointment',
+      'bookNewAppointment': 'Book New Appointment',
+      'yourAppointments': 'Your Booked Appointments',
+      'doctorName': 'Doctor Name',
+      'reasonForVisit': 'Reason for Visit',
+      'confirm': 'Confirm',
+      'selectDate': 'Select Date',
+      'selectTime': 'Select Time',
     },
 
     'Hindi': {
@@ -205,6 +227,11 @@ class AppText {
       'history': 'दवा इतिहास',
       'appointment': 'डॉक्टर की मुलाकात',
       'healthTips': 'स्वास्थ्य सुझाव',
+      'location': 'मेरा स्थान',
+      'getLocation': 'मेरा स्थान प्राप्त करें',
+      'locationLoading': 'आपका स्थान प्राप्त किया जा रहा है...',
+      'locationUnavailable': 'आपका स्थान प्राप्त नहीं हो सका।',
+      'openMaps': 'Google Maps में खोलें',
 
       'emergency': 'आपातकाल',
       'ambulance': 'एम्बुलेंस बुलाएँ (108)',
@@ -251,6 +278,15 @@ class AppText {
       'reply': 'उत्तर',
       'sendReply': 'उत्तर भेजें',
       'back': 'वापस',
+
+      'bookAppointment': 'अपॉइंटमेंट बुक करें',
+      'bookNewAppointment': 'नया अपॉइंटमेंट बुक करें',
+      'yourAppointments': 'आपके बुक किए गए अपॉइंटमेंट',
+      'doctorName': 'डॉक्टर का नाम',
+      'reasonForVisit': 'मुलाकात का कारण',
+      'confirm': 'पुष्टि करें',
+      'selectDate': 'तारीख चुनें',
+      'selectTime': 'समय चुनें',
     },
 
     'Bengali': {
@@ -309,6 +345,11 @@ class AppText {
       'history': 'ওষুধের ইতিহাস',
       'appointment': 'ডাক্তারের সাক্ষাৎ',
       'healthTips': 'স্বাস্থ্য পরামর্শ',
+      'location': 'আমার অবস্থান',
+      'getLocation': 'আমার অবস্থান নিন',
+      'locationLoading': 'আপনার অবস্থান নেওয়া হচ্ছে...',
+      'locationUnavailable': 'আপনার অবস্থান পাওয়া যায়নি।',
+      'openMaps': 'Google Maps-এ খুলুন',
 
       'emergency': 'জরুরি অবস্থা',
       'ambulance': 'অ্যাম্বুলেন্স ডাকুন (108)',
@@ -355,6 +396,15 @@ class AppText {
       'reply': 'উত্তর',
       'sendReply': 'উত্তর পাঠান',
       'back': 'ফিরে যান',
+
+      'bookAppointment': 'অ্যাপয়েন্টমেন্ট বুক করুন',
+      'bookNewAppointment': 'নতুন অ্যাপয়েন্টমেন্ট বুক করুন',
+      'yourAppointments': 'আপনার বুক করা অ্যাপয়েন্টমেন্ট',
+      'doctorName': 'ডাক্তারের নাম',
+      'reasonForVisit': 'সাক্ষাতের কারণ',
+      'confirm': 'নিশ্চিত করুন',
+      'selectDate': 'তারিখ নির্বাচন করুন',
+      'selectTime': 'সময় নির্বাচন করুন',
     },
 
     'Odia': {
@@ -413,6 +463,11 @@ class AppText {
       'history': 'ଔଷଧ ଇତିହାସ',
       'appointment': 'ଡାକ୍ତର ସାକ୍ଷାତ',
       'healthTips': 'ସ୍ୱାସ୍ଥ୍ୟ ପରାମର୍ଶ',
+      'location': 'ମୋର ଅବସ୍ଥାନ',
+      'getLocation': 'ମୋର ଅବସ୍ଥାନ ନିଅନ୍ତୁ',
+      'locationLoading': 'ଆପଣଙ୍କ ଅବସ୍ଥାନ ନିଆଯାଉଛି...',
+      'locationUnavailable': 'ଆପଣଙ୍କ ଅବସ୍ଥାନ ମିଳିଲା ନାହିଁ।',
+      'openMaps': 'Google Maps ରେ ଖୋଲନ୍ତୁ',
 
       'emergency': 'ଜରୁରୀକାଳୀନ',
       'ambulance': 'ଆମ୍ବୁଲାନ୍ସ ଡାକନ୍ତୁ (108)',
@@ -459,6 +514,15 @@ class AppText {
       'reply': 'ଉତ୍ତର',
       'sendReply': 'ଉତ୍ତର ପଠାନ୍ତୁ',
       'back': 'ପଛକୁ',
+
+      'bookAppointment': 'ଅପଏଣ୍ଟମେଣ୍ଟ ବୁକ୍ କରନ୍ତୁ',
+      'bookNewAppointment': 'ନୂଆ ଅପଏଣ୍ଟମେଣ୍ଟ ବୁକ୍ କରନ୍ତୁ',
+      'yourAppointments': 'ଆପଣଙ୍କର ବୁକ୍ ହୋଇଥିବା ଅପଏଣ୍ଟମେଣ୍ଟ',
+      'doctorName': 'ଡାକ୍ତରଙ୍କ ନାମ',
+      'reasonForVisit': 'ସାକ୍ଷାତର କାରଣ',
+      'confirm': 'ନିଶ୍ଚିତ କରନ୍ତୁ',
+      'selectDate': 'ତାରିଖ ବାଛନ୍ତୁ',
+      'selectTime': 'ସମୟ ବାଛନ୍ତୁ',
     },
   };
 
@@ -2062,6 +2126,62 @@ class MedicineHistoryData {
 }
 
 // ============================================================
+// APPOINTMENT BOOKING DATA
+// ============================================================
+
+class AppointmentData {
+  String doctorName;
+  String facilityType;
+  String address;
+  double latitude;
+  double longitude;
+  DateTime date;
+  TimeOfDay time;
+  String reason;
+  String notes;
+  double consultationFee;
+  bool paymentCompleted;
+  String transactionId;
+  String billNumber;
+
+  AppointmentData({
+    required this.doctorName,
+    required this.facilityType,
+    required this.address,
+    required this.latitude,
+    required this.longitude,
+    required this.date,
+    required this.time,
+    this.reason = 'General check-up',
+    this.notes = '',
+    this.consultationFee = 500,
+    this.paymentCompleted = false,
+    this.transactionId = '',
+    this.billNumber = '',
+  });
+}
+
+class NearbyFacility {
+  final String name;
+  final String type;
+  final String address;
+  final double latitude;
+  final double longitude;
+  final double distanceKm;
+  final double consultationFee;
+
+  const NearbyFacility({
+    required this.name,
+    required this.type,
+    required this.address,
+    required this.latitude,
+    required this.longitude,
+    required this.distanceKm,
+    this.consultationFee = 500,
+  });
+}
+
+// ============================================================
 // HEALTH OVERVIEW
 // ============================================================
 
@@ -2902,6 +3022,9 @@ class _HomeDashboardState
     extends State<HomeDashboard> {
   bool medicineTaken = false;
 
+  Position? currentPosition;
+  bool locationLoading = false;
+
   String medicineName =
       'No medicine added';
 
@@ -2913,6 +3036,11 @@ class _HomeDashboardState
 
   final List<MedicineHistoryData>
       medicineHistory = [];
+
+  // ---- NEW: booked appointments list for the appointment
+  // booking feature (kept separate from the existing static
+  // "Doctor Visit" card further down) ----
+  final List<AppointmentData> bookedAppointments = [];
 
   Future<void> openMedicineSetup() async {
     final result =
@@ -3014,6 +3142,502 @@ class _HomeDashboardState
         ),
       ),
     );
+  }
+
+  // ============================================================
+  // CURRENT LOCATION FEATURE
+  // ============================================================
+
+  Future<void> getCurrentLocation() async {
+    setState(() {
+      locationLoading = true;
+    });
+
+    try {
+      final serviceEnabled =
+          await Geolocator.isLocationServiceEnabled();
+
+      if (!serviceEnabled) {
+        if (!mounted) return;
+        setState(() {
+          locationLoading = false;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Please turn on Location/GPS and try again.',
+            ),
+          ),
+        );
+        return;
+      }
+
+      LocationPermission permission =
+          await Geolocator.checkPermission();
+
+      if (permission == LocationPermission.denied) {
+        permission =
+            await Geolocator.requestPermission();
+      }
+
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
+        if (!mounted) return;
+        setState(() {
+          locationLoading = false;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppText.t('locationUnavailable'),
+            ),
+          ),
+        );
+        return;
+      }
+
+      final position =
+          await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+        ),
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        currentPosition = position;
+        locationLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        locationLoading = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            '${AppText.t('locationUnavailable')}',
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> openLocationInMaps() async {
+    if (currentPosition == null) {
+      await getCurrentLocation();
+    }
+
+    if (currentPosition == null) return;
+
+    final latitude = currentPosition!.latitude;
+    final longitude = currentPosition!.longitude;
+
+    final uri = Uri.parse(
+      'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude',
+    );
+
+    try {
+      final opened = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+
+      if (!opened && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Could not open Google Maps.'),
+          ),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not open Google Maps.'),
+        ),
+      );
+    }
+  }
+
+  // ============================================================
+  // NEARBY DOCTOR / HOSPITAL APPOINTMENT FEATURE
+  // ============================================================
+
+  Future<List<NearbyFacility>> findNearbyFacilities() async {
+    if (currentPosition == null) {
+      await getCurrentLocation();
+    }
+    if (currentPosition == null) return [];
+
+    final lat = currentPosition!.latitude;
+    final lon = currentPosition!.longitude;
+
+    // OpenStreetMap / Overpass: no Google API key required.
+    const endpoint = 'https://overpass-api.de/api/interpreter';
+    final query = """
+[out:json][timeout:25];
+(
+  nwr["amenity"="hospital"](around:5000,$lat,$lon);
+  nwr["amenity"="clinic"](around:5000,$lat,$lon);
+  nwr["amenity"="doctors"](around:5000,$lat,$lon);
+  nwr["healthcare"="hospital"](around:5000,$lat,$lon);
+  nwr["healthcare"="clinic"](around:5000,$lat,$lon);
+  nwr["healthcare"="doctor"](around:5000,$lat,$lon);
+);
+out center tags;""";
+
+    final response = await http.post(
+      Uri.parse(endpoint),
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: {'data': query},
+    );
+
+    if (response.statusCode != 200) {
+      throw Exception('Nearby healthcare search failed');
+    }
+
+    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    final elements = (decoded['elements'] as List<dynamic>? ?? []);
+    final facilities = <NearbyFacility>[];
+    final seen = <String>{};
+
+    for (final raw in elements) {
+      final element = raw as Map<String, dynamic>;
+      final tags = (element['tags'] as Map<String, dynamic>?) ?? {};
+      final name = (tags['name'] ??
+              tags['name:en'] ??
+              'Healthcare Facility')
+          .toString()
+          .trim();
+
+      double? itemLat = (element['lat'] as num?)?.toDouble();
+      double? itemLon = (element['lon'] as num?)?.toDouble();
+      final center = element['center'] as Map<String, dynamic>?;
+      itemLat ??= (center?['lat'] as num?)?.toDouble();
+      itemLon ??= (center?['lon'] as num?)?.toDouble();
+      if (itemLat == null || itemLon == null) continue;
+
+      final key = '${name.toLowerCase()}|${itemLat.toStringAsFixed(5)}|${itemLon.toStringAsFixed(5)}';
+      if (!seen.add(key)) continue;
+
+      final amenity = (tags['amenity'] ?? tags['healthcare'] ?? '').toString();
+      final type = amenity == 'hospital' || amenity == 'healthcare'
+          ? 'Hospital'
+          : amenity == 'doctors' || amenity == 'doctor'
+              ? 'Doctor'
+              : 'Clinic';
+
+      final addressParts = <String>[];
+      for (final key in ['addr:housenumber', 'addr:street', 'addr:suburb', 'addr:city']) {
+        final value = tags[key]?.toString().trim();
+        if (value != null && value.isNotEmpty) addressParts.add(value);
+      }
+      final address = addressParts.isEmpty
+          ? 'Address not available'
+          : addressParts.join(', ');
+
+      facilities.add(
+        NearbyFacility(
+          name: name.isEmpty ? 'Healthcare Facility' : name,
+          type: type,
+          address: address,
+          latitude: itemLat,
+          longitude: itemLon,
+          distanceKm: Geolocator.distanceBetween(
+                lat,
+                lon,
+                itemLat,
+                itemLon,
+              ) /
+              1000,
+        ),
+      );
+    }
+
+    facilities.sort((a, b) => a.distanceKm.compareTo(b.distanceKm));
+    return facilities.take(20).toList();
+  }
+
+  Future<void> showNearbyFacilities() async {
+    if (!mounted) return;
+    setState(() => locationLoading = true);
+
+    try {
+      final facilities = await findNearbyFacilities();
+      if (!mounted) return;
+      setState(() => locationLoading = false);
+
+      if (facilities.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('No nearby doctors or hospitals were found within 5 km.'),
+          ),
+        );
+        return;
+      }
+
+      final selected = await showModalBottomSheet<NearbyFacility>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (sheetContext) {
+          return SafeArea(
+            child: SizedBox(
+              height: MediaQuery.of(sheetContext).size.height * 0.82,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
+                    child: Text(
+                      'Nearby Doctors & Hospitals',
+                      style: Theme.of(sheetContext).textTheme.headlineSmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20),
+                    child: Text('Choose a healthcare facility to continue booking.'),
+                  ),
+                  const SizedBox(height: 10),
+                  Expanded(
+                    child: ListView.separated(
+                      padding: const EdgeInsets.all(16),
+                      itemCount: facilities.length,
+                      separatorBuilder: (_, __) => const SizedBox(height: 8),
+                      itemBuilder: (_, index) {
+                        final facility = facilities[index];
+                        final icon = facility.type == 'Hospital'
+                            ? Icons.local_hospital
+                            : facility.type == 'Doctor'
+                                ? Icons.medical_services
+                                : Icons.health_and_safety;
+                        return Card(
+                          child: ListTile(
+                            contentPadding: const EdgeInsets.all(12),
+                            leading: CircleAvatar(
+                              radius: 25,
+                              child: Icon(icon),
+                            ),
+                            title: Text(
+                              facility.name,
+                              style: const TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            subtitle: Padding(
+                              padding: const EdgeInsets.only(top: 6),
+                              child: Text(
+                                '${facility.type} • ${facility.distanceKm.toStringAsFixed(1)} km away\n${facility.address}\nConsultation fee: ₹${facility.consultationFee.toStringAsFixed(0)}',
+                              ),
+                            ),
+                            isThreeLine: true,
+                            trailing: const Icon(Icons.arrow_forward_ios, size: 18),
+                            onTap: () => Navigator.pop(sheetContext, facility),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      );
+
+      if (selected != null && mounted) {
+        await openAppointmentForm(selected);
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => locationLoading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not find nearby healthcare facilities. Please check your internet connection.'),
+        ),
+      );
+    }
+  }
+
+  Future<void> openAppointmentForm(NearbyFacility facility) async {
+    final reasonController = TextEditingController(text: 'General check-up');
+    final notesController = TextEditingController();
+    DateTime selectedDate = DateTime.now().add(const Duration(days: 1));
+    TimeOfDay selectedTime = const TimeOfDay(hour: 10, minute: 0);
+
+    final result = await showDialog<AppointmentData>(
+      context: context,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            return AlertDialog(
+              title: const Text('Book Appointment'),
+              content: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Card(
+                      child: ListTile(
+                        leading: const CircleAvatar(
+                          child: Icon(Icons.local_hospital),
+                        ),
+                        title: Text(
+                          facility.name,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        subtitle: Text(
+                          '${facility.type}\n${facility.address}\n${facility.distanceKm.toStringAsFixed(1)} km away\nConsultation fee: ₹${facility.consultationFee.toStringAsFixed(0)}',
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    TextField(
+                      controller: reasonController,
+                      decoration: const InputDecoration(
+                        labelText: 'Reason for visit',
+                        prefixIcon: Icon(Icons.assignment),
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: notesController,
+                      maxLines: 3,
+                      decoration: const InputDecoration(
+                        labelText: 'Additional notes (optional)',
+                        prefixIcon: Icon(Icons.notes),
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    InkWell(
+                      onTap: () async {
+                        final picked = await showDatePicker(
+                          context: context,
+                          initialDate: selectedDate,
+                          firstDate: DateTime.now(),
+                          lastDate: DateTime.now().add(const Duration(days: 365)),
+                        );
+                        if (picked != null) {
+                          setDialogState(() => selectedDate = picked);
+                        }
+                      },
+                      child: InputDecorator(
+                        decoration: const InputDecoration(
+                          labelText: 'Appointment date',
+                          prefixIcon: Icon(Icons.calendar_month),
+                          border: OutlineInputBorder(),
+                        ),
+                        child: Text(
+                          '${selectedDate.day}/${selectedDate.month}/${selectedDate.year}',
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    InkWell(
+                      onTap: () async {
+                        final picked = await showTimePicker(
+                          context: context,
+                          initialTime: selectedTime,
+                        );
+                        if (picked != null) {
+                          setDialogState(() => selectedTime = picked);
+                        }
+                      },
+                      child: InputDecorator(
+                        decoration: const InputDecoration(
+                          labelText: 'Appointment time',
+                          prefixIcon: Icon(Icons.access_time),
+                          border: OutlineInputBorder(),
+                        ),
+                        child: Text(selectedTime.format(context)),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  child: Text(AppText.t('cancel')),
+                ),
+                ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.pop(
+                      dialogContext,
+                      AppointmentData(
+                        doctorName: facility.name,
+                        facilityType: facility.type,
+                        address: facility.address,
+                        latitude: facility.latitude,
+                        longitude: facility.longitude,
+                        date: selectedDate,
+                        time: selectedTime,
+                        reason: reasonController.text.trim().isEmpty
+                            ? 'General check-up'
+                            : reasonController.text.trim(),
+                        notes: notesController.text.trim(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.check),
+                  label: Text(AppText.t('confirm')),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+
+    reasonController.dispose();
+    notesController.dispose();
+
+    if (result != null && mounted) {
+      final paidAppointment = await Navigator.push<AppointmentData>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => PaymentScreen(
+            appointment: result,
+            patientName: widget.patientName,
+          ),
+        ),
+      );
+
+      if (paidAppointment != null && mounted) {
+        setState(() => bookedAppointments.add(paidAppointment));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Payment successful. Appointment booked at ${paidAppointment.doctorName}.',
+            ),
+          ),
+        );
+
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => BillScreen(
+              appointment: paidAppointment,
+              patientName: widget.patientName,
+            ),
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> openFacilityDirections(AppointmentData appointment) async {
+    final uri = Uri.parse(
+      'https://www.google.com/maps/dir/?api=1&destination=${appointment.latitude},${appointment.longitude}',
+    );
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   @override
@@ -3262,92 +3886,120 @@ class _HomeDashboardState
 
             Text(
               '📅 ${AppText.t('appointment')}',
-              style:
-                  const TextStyle(
+              style: const TextStyle(
                 fontSize: 24,
-                fontWeight:
-                    FontWeight.bold,
+                fontWeight: FontWeight.bold,
               ),
             ),
 
             const SizedBox(height: 12),
 
             Card(
-              child:
-                  ExpansionTile(
-                leading:
-                    const Icon(
-                  Icons.calendar_month,
-                  size: 40,
-                ),
-                title:
-                    Text(
-                  AppText.t(
-                    'appointment',
-                  ),
-                  style:
-                      const TextStyle(
-                    fontWeight:
-                        FontWeight.bold,
-                    fontSize: 18,
-                  ),
-                ),
-                subtitle:
-                    const Text(
-                  'Tomorrow • 10:00 AM',
-                ),
-                children: [
-                  ListTile(
-                    leading:
-                        const Icon(
-                      Icons.person,
+              elevation: 3,
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 25,
+                          child: Icon(Icons.location_searching),
+                        ),
+                        SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            'Find a nearby doctor or hospital and book your visit.',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    title:
-                        Text(
-                      AppText.t(
-                        'doctor',
+                    const SizedBox(height: 14),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 54,
+                      child: ElevatedButton.icon(
+                        onPressed: locationLoading ? null : showNearbyFacilities,
+                        icon: locationLoading
+                            ? const SizedBox(
+                                width: 22,
+                                height: 22,
+                                child: CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : const Icon(Icons.search),
+                        label: Text(
+                          locationLoading
+                              ? 'Finding nearby healthcare...'
+                              : 'Find Nearby Doctors & Hospitals',
+                          style: const TextStyle(fontSize: 16),
+                        ),
                       ),
                     ),
-                    subtitle:
-                        const Text(
-                      'Dr. Ananya Sharma',
-                    ),
-                  ),
-                  const ListTile(
-                    leading:
-                        Icon(
-                      Icons.location_on,
-                    ),
-                    title:
-                        Text(
-                      'Location',
-                    ),
-                    subtitle:
-                        Text(
-                      'City Health Clinic',
-                    ),
-                  ),
-                  ListTile(
-                    leading:
-                        const Icon(
-                      Icons.medical_information,
-                    ),
-                    title:
-                        Text(
-                      AppText.t(
-                        'diagnosis',
-                      ),
-                    ),
-                    subtitle:
-                        const Text(
-                      'General health check-up',
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
 
-            const SizedBox(height: 25),
+            const SizedBox(height: 18),
+
+            if (bookedAppointments.isNotEmpty) ...[
+              Text(
+                AppText.t('yourAppointments'),
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 10),
+              ...bookedAppointments.map(
+                (appt) => Card(
+                  child: ExpansionTile(
+                    leading: const CircleAvatar(
+                      child: Icon(Icons.event_available),
+                    ),
+                    title: Text(
+                      appt.doctorName,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    subtitle: Text(
+                      '${appt.date.day}/${appt.date.month}/${appt.date.year} • ${appt.time.format(context)}\n${appt.facilityType} • ${appt.address}',
+                    ),
+                    children: [
+                      if (appt.reason.isNotEmpty)
+                        ListTile(
+                          leading: const Icon(Icons.assignment),
+                          title: const Text('Reason'),
+                          subtitle: Text(appt.reason),
+                        ),
+                      if (appt.notes.isNotEmpty)
+                        ListTile(
+                          leading: const Icon(Icons.notes),
+                          title: const Text('Notes'),
+                          subtitle: Text(appt.notes),
+                        ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton.icon(
+                            onPressed: () => openFacilityDirections(appt),
+                            icon: const Icon(Icons.directions),
+                            label: const Text('Get Directions'),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+
+            const SizedBox(height: 30),
 
             Text(
               '🩺 ${AppText.t('healthTips')}',
@@ -3495,6 +4147,386 @@ class _HomeDashboardState
             const SizedBox(height: 30),
           ],
         ),
+      ),
+    );
+  }
+}
+
+// ============================================================
+// PAYMENT SCREEN
+// ============================================================
+
+class PaymentScreen extends StatefulWidget {
+  final AppointmentData appointment;
+  final String patientName;
+
+  const PaymentScreen({
+    super.key,
+    required this.appointment,
+    required this.patientName,
+  });
+
+  @override
+  State<PaymentScreen> createState() => _PaymentScreenState();
+}
+
+class _PaymentScreenState extends State<PaymentScreen> {
+  String selectedMethod = 'UPI';
+  bool processing = false;
+
+  String createTransactionId() {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    return 'NIR${now.toString().substring(now.toString().length - 10)}';
+  }
+
+  String createBillNumber() {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    return 'INV-${now.toString().substring(now.toString().length - 8)}';
+  }
+
+  Future<void> pay() async {
+    if (processing) return;
+
+    setState(() => processing = true);
+    await Future.delayed(const Duration(seconds: 2));
+
+    final transactionId = createTransactionId();
+    final billNumber = createBillNumber();
+
+    final paidAppointment = AppointmentData(
+      doctorName: widget.appointment.doctorName,
+      facilityType: widget.appointment.facilityType,
+      address: widget.appointment.address,
+      latitude: widget.appointment.latitude,
+      longitude: widget.appointment.longitude,
+      date: widget.appointment.date,
+      time: widget.appointment.time,
+      reason: widget.appointment.reason,
+      notes: widget.appointment.notes,
+      consultationFee: widget.appointment.consultationFee,
+      paymentCompleted: true,
+      transactionId: transactionId,
+      billNumber: billNumber,
+    );
+
+    if (!mounted) return;
+
+    setState(() => processing = false);
+
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => AlertDialog(
+        icon: const Icon(Icons.check_circle, color: Colors.green, size: 64),
+        title: const Text('Payment Successful'),
+        content: Text(
+          '₹${paidAppointment.consultationFee.toStringAsFixed(0)} has been paid successfully.\n\nTransaction ID: $transactionId',
+          textAlign: TextAlign.center,
+        ),
+        actions: [
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Continue'),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (mounted) Navigator.pop(context, paidAppointment);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final fee = widget.appointment.consultationFee;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Prepay Consultation Fee')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Icon(Icons.lock, size: 48, color: Colors.green),
+            const SizedBox(height: 12),
+            const Text(
+              'Secure Payment',
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            const Text('Prepay the consultation fee to confirm your appointment.'),
+            const SizedBox(height: 25),
+            Card(
+              elevation: 2,
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  children: [
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const CircleAvatar(child: Icon(Icons.medical_services)),
+                      title: Text(
+                        widget.appointment.doctorName,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      subtitle: Text(widget.appointment.facilityType),
+                    ),
+                    const Divider(),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.calendar_month),
+                      title: const Text('Appointment'),
+                      subtitle: Text(
+                        '${widget.appointment.date.day}/${widget.appointment.date.month}/${widget.appointment.date.year} • ${widget.appointment.time.format(context)}',
+                      ),
+                    ),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.person),
+                      title: const Text('Patient'),
+                      subtitle: Text(widget.patientName),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              'Payment Method',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Card(
+              child: Column(
+                children: [
+                  RadioListTile<String>(
+                    value: 'UPI',
+                    groupValue: selectedMethod,
+                    onChanged: (v) => setState(() => selectedMethod = v!),
+                    title: const Text('UPI'),
+                    secondary: const Icon(Icons.account_balance_wallet),
+                  ),
+                  RadioListTile<String>(
+                    value: 'Card',
+                    groupValue: selectedMethod,
+                    onChanged: (v) => setState(() => selectedMethod = v!),
+                    title: const Text('Debit / Credit Card'),
+                    secondary: const Icon(Icons.credit_card),
+                  ),
+                  RadioListTile<String>(
+                    value: 'Net Banking',
+                    groupValue: selectedMethod,
+                    onChanged: (v) => setState(() => selectedMethod = v!),
+                    title: const Text('Net Banking'),
+                    secondary: const Icon(Icons.account_balance),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text('Consultation Fee'),
+                        Text('₹${fee.toStringAsFixed(0)}'),
+                      ],
+                    ),
+                    const Divider(height: 25),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Total',
+                          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                        ),
+                        Text(
+                          '₹${fee.toStringAsFixed(0)}',
+                          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 25),
+            SizedBox(
+              width: double.infinity,
+              height: 58,
+              child: ElevatedButton.icon(
+                onPressed: processing ? null : pay,
+                icon: processing
+                    ? const SizedBox(
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.lock),
+                label: Text(
+                  processing ? 'Processing Payment...' : 'Pay ₹${fee.toStringAsFixed(0)}',
+                  style: const TextStyle(fontSize: 18),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            const Center(
+              child: Text(
+                'Demo payment • No real money is charged',
+                style: TextStyle(color: Colors.grey),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ============================================================
+// BILL SCREEN
+// ============================================================
+
+class BillScreen extends StatelessWidget {
+  final AppointmentData appointment;
+  final String patientName;
+
+  const BillScreen({
+    super.key,
+    required this.appointment,
+    required this.patientName,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final date = '${appointment.date.day.toString().padLeft(2, '0')}/${appointment.date.month.toString().padLeft(2, '0')}/${appointment.date.year}';
+    final time = appointment.time.format(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Consultation Bill'),
+        actions: [
+          IconButton(
+            tooltip: 'Print / Save',
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Bill is ready to print or save as PDF.')),
+              );
+            },
+            icon: const Icon(Icons.print),
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Card(
+          elevation: 4,
+          child: Padding(
+            padding: const EdgeInsets.all(22),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Column(
+                    children: [
+                      const Icon(Icons.health_and_safety, size: 60, color: Colors.green),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Nirāmaya',
+                        style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+                      ),
+                      const Text('Healthcare Consultation Bill'),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 25),
+                const Divider(),
+                const SizedBox(height: 10),
+                _billRow('Bill Number', appointment.billNumber),
+                _billRow('Payment Status', 'PAID'),
+                _billRow('Transaction ID', appointment.transactionId),
+                const SizedBox(height: 15),
+                const Divider(),
+                const SizedBox(height: 10),
+                _billRow('Patient', patientName),
+                _billRow('Doctor / Facility', appointment.doctorName),
+                _billRow('Facility Type', appointment.facilityType),
+                _billRow('Appointment Date', date),
+                _billRow('Appointment Time', time),
+                _billRow('Reason', appointment.reason),
+                const SizedBox(height: 15),
+                const Divider(),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Consultation Fee',
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      '₹${appointment.consultationFee.toStringAsFixed(2)}',
+                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Colors.green),
+                  ),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.verified, color: Colors.green),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          'Payment received. Your consultation appointment is confirmed.',
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 25),
+                const Center(
+                  child: Text(
+                    'Thank you for choosing Nirāmaya.',
+                    style: TextStyle(color: Colors.grey),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _billRow(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 135,
+            child: Text(
+              label,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ),
+          Expanded(child: Text(value)),
+        ],
       ),
     );
   }
