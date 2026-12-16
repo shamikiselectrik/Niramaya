@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
@@ -11,6 +12,9 @@ class NotificationService {
   // ============================================================
 
   static Future<void> initialize() async {
+    // Local notifications are supported on Android/iOS, not Flutter Web.
+    if (kIsWeb) return;
+
     tz.initializeTimeZones();
 
     const AndroidInitializationSettings androidSettings =
@@ -42,6 +46,8 @@ class NotificationService {
     required int hour,
     required int minute,
   }) async {
+    if (kIsWeb) return;
+
     const AndroidNotificationDetails androidDetails =
         AndroidNotificationDetails(
       'medicine_reminder',
@@ -96,6 +102,7 @@ class NotificationService {
   // ============================================================
 
   static Future<void> cancelAllNotifications() async {
+    if (kIsWeb) return;
     await notifications.cancelAll();
   }
 }
