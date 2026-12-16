@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "framework": null,
+  "installCommand": "echo 'Flutter dependencies are installed by vercel-build.sh'",
+  "buildCommand": "bash ./vercel-build.sh",
+  "outputDirectory": "build/web"
+}
