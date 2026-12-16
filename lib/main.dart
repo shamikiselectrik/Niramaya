@@ -560,7 +560,7 @@ class _SehatBuddyState extends State<SehatBuddy> {
       builder: (context, value, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'SehatBuddy',
+          title: 'Niramaya',
           themeMode: AppSettings.themeMode,
 
           theme: ThemeData(
